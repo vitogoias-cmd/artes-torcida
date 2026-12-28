@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#00602b">
+  <title>Sua arte está pronta</title>
+  <meta property="og:title" content="Sua arte está pronta">
+  <meta property="og:description" content="Pague no Pix, mande o comprovante e baixe o arquivo.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cliente">
+  <main class="ingresso" id="ingresso">
+    <header class="canhoto">
+      <p class="marca" id="marca">Artes da torcida</p>
+      <h1 id="titulo">Carregando</h1>
+      <p class="valor" id="valor"></p>
+    </header>
+
+    <section class="corpo" id="aviso">
+      <p id="aviso-txt" role="status">Buscando seu pedido.</p>
+      <button class="btn" id="tentar" hidden>Tentar de novo</button>
+    </section>
+
+    <section class="corpo" id="pagar" hidden>
+      <ol class="passos">
+        <li>
+          <h2>Pague no Pix</h2>
+          <p>Copie o código e cole no app do seu banco, em Pix copia e cola.</p>
+          <code class="pix" id="pix"></code>
+          <button class="btn" id="copiar">Copiar código Pix</button>
+          <p class="nota">Quem recebe: <strong id="recebedor"></strong></p>
+        </li>
+        <li>
+          <h2>Mande o comprovante</h2>
+          <p>Abre o WhatsApp com a mensagem pronta. É só anexar o comprovante e enviar.</p>
+          <a class="btn" id="comprovante" target="_blank" rel="noopener noreferrer">Enviar comprovante</a>
+        </li>
+        <li>
+          <h2>Baixe seu arquivo</h2>
+          <p>O botão aparece aqui, nesta mesma página, quando o pagamento for conferido.</p>
+          <button class="btn vazado" id="conferir">Já liberou?</button>
+          <p class="nota" id="estado" role="status"></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="corpo liberado" id="liberado" hidden>
+      <h2>Arquivo liberado</h2>
+      <p>Pagamento confirmado. Valeu pela força!</p>
+      <a class="btn grande" id="baixar" target="_blank" rel="noopener noreferrer">Abrir meu arquivo</a>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="comum.js"></script>
+  <script src="cliente.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Painel de pedidos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="painel">
+  <header class="barra">
+    <h1>Painel de pedidos</h1>
+    <nav id="nav" hidden>
+      <button class="link" id="ir-config">Meus dados</button>
+      <button class="link" id="sair">Sair</button>
+    </nav>
+  </header>
+  <main>
+    <p class="msg" id="msg" role="status" hidden></p>
+
+    <section id="t-entrar" hidden>
+      <h2>Entrar</h2>
+      <p>O painel usa uma chave de acesso do GitHub, criada uma única vez.</p>
+      <ol class="lista">
+        <li><a id="criar-token" target="_blank" rel="noopener noreferrer">Abra a página de criar a chave</a>.</li>
+        <li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha <b id="r1"></b> e <b id="r2"></b>.</li>
+        <li>Em <b>Permissions</b>, confira se <b>Contents</b> está em <b>Read and write</b>.</li>
+        <li>Clique em <b>Generate token</b>, copie e cole aqui.</li>
+      </ol>
+      <form id="f-entrar">
+        <label>Chave de acesso <input id="token" type="password" autocomplete="off" required></label>
+        <button class="btn">Entrar</button>
+      </form>
+      <p class="nota">A chave fica salva só neste navegador. Não mande para ninguém.</p>
+    </section>
+
+    <section id="t-config" hidden>
+      <h2>Meus dados</h2>
+      <p>Aparecem para o cliente na hora de pagar.</p>
+      <form id="f-config">
+        <label>Nome da sua página ou marca <input id="c-marca" maxlength="40" required></label>
+        <label>WhatsApp que recebe o comprovante, com DDD <input id="c-zap" inputmode="tel" placeholder="(00) 00000-0000" required></label>
+        <div class="dupla">
+          <label>Tipo da chave Pix
+            <select id="c-tipo"><option value="cpf">CPF</option><option value="telefone">Telefone</option><option value="email">E-mail</option><option value="aleatoria">Aleatória</option><option value="cnpj">CNPJ</option></select>
+          </label>
+          <label>Chave Pix <input id="c-chave" required></label>
+        </div>
+        <div class="dupla">
+          <label>Nome do titular da conta <input id="c-nome" required></label>
+          <label>Cidade <input id="c-cidade" required></label>
+        </div>
+        <button class="btn">Salvar meus dados</button>
+      </form>
+      <p class="nota">Vale para os próximos pedidos. Os que já existem continuam com os dados antigos.</p>
+    </section>
+
+    <section id="t-pedidos" hidden>
+      <form id="f-novo" class="novo">
+        <h2>Novo pedido</h2>
+        <label>O que é <input id="n-titulo" maxlength="60" placeholder="Vídeo do mosaico" required></label>
+        <div class="dupla">
+          <label>Cliente <input id="n-cliente" maxlength="60" required></label>
+          <label>Valor <input id="n-valor" inputmode="decimal" placeholder="50,00" required></label>
+        </div>
+        <label>Link do Drive <input id="n-link" type="url" placeholder="https://drive.google.com/" required></label>
+        <p class="nota">No Drive, deixe em "Qualquer pessoa com o link". O cliente só recebe esse link quando você liberar.</p>
+        <button class="btn">Criar pedido</button>
+      </form>
+      <h2>Pedidos</h2>
+      <p id="vazio">Nenhum pedido ainda. Crie o primeiro acima.</p>
+      <ul id="pedidos"></ul>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="comum.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
